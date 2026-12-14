@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইমন ও জিনিয়ার বৌভাত অনুষ্ঠানের আমন্ত্রণপত্র</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri for Arabic Bismillah, Galada & Noto Serif Bengali for calligraphy, Hind Siliguri for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paperBg: '#FAF5EE',
+            paperCard: '#FDF9F2',
+            paperWarm: '#F4ECE0',
+            maroonInk: '#6B161B',
+            maroonDeep: '#4F0E12',
+            maroonThread: '#7C1B21',
+            sepiaText: '#3D2824',
+            sepiaMuted: '#6D544E',
+            goldEmbroidery: '#B5894C',
+            goldWarm: '#D6AE66',
+            postboxRed: '#B93429'
+          },
+          fontFamily: {
+            arCalligraphy: ['"Amiri"', 'serif'],
+            bnCalligraphy: ['"Galada"', '"Noto Serif Bengali"', 'cursive'],
+            bnSerif: ['"Noto Serif Bengali"', 'serif'],
+            bnSans: ['"Hind Siliguri"', 'sans-serif']
+          },
+          boxShadow: {
+            envelope: '0 22px 45px -16px rgba(61, 40, 36, 0.25)',
+            cardPaper: '0 10px 30px -10px rgba(61, 40, 36, 0.14)',
+            polaroid: '0 8px 20px -6px rgba(61, 40, 36, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper-bg: #FAF5EE;
+      --maroon: #6B161B;
+      --gold: #B5894C;
+    }
+
+    body {
+      background-color: #FAF5EE;
+      color: #3D2824;
+      overflow-x: hidden;
+      /* Subtle organic cotton/linen paper texture using lightweight CSS radial noise */
+      background-image:
+        radial-gradient(rgba(181, 137, 76, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(107, 22, 27, 0.035) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* Stitched dashed border card aesthetic matching reference */
+    .stitched-paper {
+      background-color: #FDF9F2;
+      border: 1px solid rgba(181, 137, 76, 0.35);
+      box-shadow: 0 12px 32px -12px rgba(61, 40, 36, 0.16);
+      position: relative;
+    }
+
+    .stitched-paper::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1.5px dashed rgba(107, 22, 27, 0.42);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Envelope 3D Stage */
+    .envelope-perspective {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-flap-hinge {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    /* Realistic 3D Glossy Crimson Wax Seal */
+    .crimson-wax-seal {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #C43A33 0%, #8E1B18 52%, #590D0B 95%);
+      box-shadow:
+        0 8px 18px rgba(59, 10, 10, 0.42),
+        inset 0 3px 5px rgba(255, 196, 188, 0.45),
+        inset 0 -4px 7px rgba(42, 4, 4, 0.72),
+        0 0 0 3px #7A1513,
+        0 0 0 5px rgba(107, 22, 27, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .crimson-wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 12px 24px rgba(107, 22, 27, 0.48),
+        inset 0 3px 6px rgba(255, 210, 200, 0.55),
+        0 0 0 3px #8E1B18,
+        0 0 0 6px rgba(181, 137, 76, 0.35);
+    }
+
+    .crimson-wax-seal-inner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(235, 192, 122, 0.65);
+      box-shadow: inset 0 2px 4px rgba(45, 5, 5, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scroll reveal animations */
+    .story-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .story-reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating motion for couple illustrations */
+    @keyframes softBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-soft-bob {
+      animation: softBob 3.4s ease-in-out infinite;
+    }
+
+    /* Polaroid frame styling */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 22px 8px;
+      border-radius: 4px;
+      box-shadow: 0 8px 22px -6px rgba(61, 40, 36, 0.22);
+      border: 1px solid rgba(181, 137, 76, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 14px 28px -8px rgba(107, 22, 27, 0.25);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B5894C;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="font-bnSans text-sepiaText antialiased selection:bg-maroonInk/15 selection:text-maroonInk">
+
+  <!-- Non-blocking Toast Banner -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 max-w-[92vw]"
+  >
+    <div class="bg-maroonInk text-paperCard border border-goldWarm/70 px-4 py-2 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+      <span class="text-goldWarm">✦</span>
+      <span id="toastText">আপডেট সম্পন্ন হয়েছে</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MOBILE-FIRST STORYBOOK CONTAINER (Max width 480px centered)      -->
+  <!-- ===================================================================== -->
+  <main class="max-w-[480px] mx-auto px-4 pb-24">
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: ENVELOPE & WAX SEAL ("একটা দাওয়াত আছে")                   -->
+    <!-- =================================================================== -->
+    <section id="envelopeScrollSection" class="relative h-[185vh]">
+      <div class="sticky top-0 min-h-screen flex flex-col items-center justify-center pt-6 pb-6">
+
+        <!-- Top Calligraphic Title: একটা দাওয়াত আছে -->
+        <h1
+          id="heroEnvelopeHeading"
+          class="font-bnCalligraphy text-2xl sm:text-[28px] text-sepiaText text-center mb-3 tracking-wide"
+        >
+          একটা দাওয়াত আছে
+        </h1>
+
+        <!-- Cute Couple Peeking Over the Envelope Top Edge (Custom Storybook SVG) -->
+        <div id="peekingCoupleContainer" class="relative z-20 -mb-5 w-[265px] sm:w-[290px] pointer-events-none select-none transition-transform duration-300">
+          <svg viewBox="0 0 320 145" class="w-full h-auto overflow-visible" aria-label="Cute bride and groom peeking over the invitation envelope">
+            <defs>
+              <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8D2B8" />
+                <stop offset="100%" stop-color="#EBB796" />
+              </linearGradient>
+              <linearGradient id="redSareeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9E1F24" />
+                <stop offset="100%" stop-color="#6B1217" />
+              </linearGradient>
+              <linearGradient id="creamPanjabiGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF8" />
+                <stop offset="100%" stop-color="#EFE4D2" />
+              </linearGradient>
+            </defs>
+
+            <!-- BRIDE (Left, peeking with playful finger on lips & jasmine flowers in hair) -->
+            <g transform="translate(22, 16)">
+              <!-- Red bridal veil / anchal -->
+              <path d="M35 28 C12 42, 8 85, 6 122 L96 122 C95 85, 88 45, 68 28 Z" fill="url(#redSareeGrad)" stroke="#3D2824" stroke-width="2.2" />
+              <!-- Gold border on veil -->
+              <path d="M35 30 C16 44, 13 85, 11 120" fill="none" stroke="#E2B866" stroke-width="2.5" stroke-dasharray="4 3" />
+              <path d="M68 30 C84 44, 89 85, 91 120" fill="none" stroke="#E2B866" stroke-width="2.5" stroke-dasharray="4 3" />
+
+              <!-- Jasmine Gajra (White flowers on left side of hair) -->
+              <g fill="#FFFDF9" stroke="#3D2824" stroke-width="1.3">
+                <circle cx="23" cy="64" r="5" />
+                <circle cx="19" cy="73" r="5.5" />
+                <circle cx="22" cy="82" r="5" />
+                <circle cx="28" cy="70" r="4.5" />
+              </g>
+
+              <!-- Hair -->
+              <path d="M26 52 C26 24, 76 24, 76 54 C76 68, 70 76, 51 76 C32 76, 26 68, 26 52 Z" fill="#2E1B18" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Face -->
+              <path d="M31 48 C31 32, 71 32, 71 48 C71 67, 62 77, 51 77 C40 77, 31 67, 31 48 Z" fill="url(#skinTone)" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Hair Parting & Maang Tikka (Gold forehead ornament) -->
+              <path d="M51 31 L51 41" stroke="#D6AE66" stroke-width="2" />
+              <circle cx="51" cy="42" r="3.2" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+              <circle cx="51" cy="36" r="1.5" fill="#9E1F24" />
+
+              <!-- Cute Eyes looking right toward groom -->
+              <circle cx="44" cy="54" r="2.6" fill="#2E1B18" />
+              <circle cx="44.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+              <circle cx="60" cy="54" r="2.6" fill="#2E1B18" />
+              <circle cx="60.8" cy="53.2" r="0.9" fill="#FFFFFF" />
+
+              <!-- Eyebrows -->
+              <path d="M40 48 Q44 46 47 48" fill="none" stroke="#2E1B18" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M57 48 Q60 46 64 48" fill="none" stroke="#2E1B18" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Rosy Cheeks & Nose -->
+              <ellipse cx="38" cy="60" rx="4" ry="2.3" fill="#E38A7B" opacity="0.55" />
+              <ellipse cx="64" cy="60" rx="4" ry="2.3" fill="#E38A7B" opacity="0.55" />
+              <path d="M52 56 Q54 59 51 60" fill="none" stroke="#3D2824" stroke-width="1.4" stroke-linecap="round" />
+
+              <!-- Gold Jhumka Earring -->
+              <circle cx="29" cy="63" r="2.5" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+              <path d="M25 69 L33 69 L31 64 L27 64 Z" fill="#E5B95C" stroke="#3D2824" stroke-width="1.2" />
+
+              <!-- Shoulders in Red & Gold Saree Blouse -->
+              <path d="M22 122 C24 94, 36 82, 51 82 C66 82, 78 94, 80 122 Z" fill="url(#redSareeGrad)" stroke="#3D2824" stroke-width="2" />
+              <!-- Gold Necklace -->
+              <path d="M40 83 Q51 94 62 83" fill="none" stroke="#E5B95C" stroke-width="2.5" />
+
+              <!-- Playful Hand with Index Finger on Lips ("Shhh!") -->
+              <path d="M47 85 L49 65 C49 62, 53 62, 53 65 L54 85" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" stroke-linecap="round" />
+              <ellipse cx="51" cy="74" rx="5.5" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.6" />
+              <!-- Gold Bangles -->
+              <line x1="46" y1="82" x2="55" y2="82" stroke="#E5B95C" stroke-width="2.5" />
+
+              <!-- Left hand resting on envelope top edge -->
+              <ellipse cx="26" cy="121" rx="7" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" />
+            </g>
+
+            <!-- GROOM (Right, curly hair, glasses, cream panjabi & red shawl, adjusting glasses) -->
+            <g transform="translate(152, 6)">
+              <!-- Fluffy Curly Dark Brown Hair -->
+              <path
+                d="M28 56 C18 46, 20 26, 36 22 C42 12, 64 10, 74 20 C88 18, 98 32, 92 46 C96 54, 90 64, 84 64 L32 64 Z"
+                fill="#3A231D"
+                stroke="#3D2824"
+                stroke-width="2"
+              />
+              <!-- Hair curls detail -->
+              <path d="M38 25 Q46 18 55 24 M60 22 Q70 17 77 25" fill="none" stroke="#5A3930" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Face -->
+              <path d="M33 48 C33 34, 83 34, 83 48 C83 70, 72 82, 57 82 C42 82, 33 70, 33 48 Z" fill="url(#skinTone)" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Light Beard & Mustache -->
+              <path d="M36 60 C38 76, 48 82, 57 82 C66 82, 76 76, 78 60" fill="none" stroke="#5A3930" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+              <path d="M49 68 Q57 65 65 68" fill="none" stroke="#3A231D" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Happy Curved Eyes -->
+              <path d="M43 53 Q47 49 51 53" fill="none" stroke="#2E1B18" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M62 53 Q66 49 70 53" fill="none" stroke="#2E1B18" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Round Glasses -->
+              <circle cx="47" cy="54" r="9.5" fill="rgba(255,255,255,0.22)" stroke="#3D2824" stroke-width="2" />
+              <circle cx="67" cy="54" r="9.5" fill="rgba(255,255,255,0.22)" stroke="#3D2824" stroke-width="2" />
+              <line x1="56.5" y1="54" x2="57.5" y2="54" stroke="#3D2824" stroke-width="2" />
+
+              <!-- Sweet Smile -->
+              <path d="M51 71 Q57 76 63 71" fill="none" stroke="#3D2824" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Torso: Cream Panjabi + Red Embroidered Shawl -->
+              <path d="M22 132 C25 98, 38 87, 57 87 C76 87, 92 98, 96 132 Z" fill="url(#creamPanjabiGrad)" stroke="#3D2824" stroke-width="2" />
+              <!-- Red Shawl Drapes -->
+              <path d="M36 89 L32 132 L45 132 L47 91 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+              <path d="M76 89 L84 132 L71 132 L67 91 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+
+              <!-- Groom's Right Hand Adjusting Glasses -->
+              <path d="M84 95 L79 62" stroke="#3D2824" stroke-width="8" stroke-linecap="round" />
+              <path d="M84 95 L79 62" stroke="url(#skinTone)" stroke-width="5" stroke-linecap="round" />
+              <circle cx="78" cy="58" r="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.6" />
+
+              <!-- Groom's Left Hand Resting on Envelope Top Edge -->
+              <ellipse cx="32" cy="131" rx="8" ry="4.5" fill="url(#skinTone)" stroke="#3D2824" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- THE CREAM STITCHED ENVELOPE WITH GOLD EMBROIDERY & CRIMSON WAX SEAL -->
+        <div class="envelope-perspective w-full max-w-[360px] sm:max-w-[390px] mx-auto">
+          <div
+            id="envelopeCardBody"
+            class="relative w-full aspect-[1/1.05] rounded-2xl bg-[#FDF9F2] border border-[#D9C7AE] shadow-envelope overflow-visible"
+          >
+            <!-- Inner Card Peek Layer (Reveals when flap opens) -->
+            <div
+              id="envelopeInnerReveal"
+              class="absolute inset-3 rounded-xl bg-[#FAF4E8] border border-dashed border-goldEmbroidery/60 flex flex-col items-center justify-center p-5 text-center z-10"
+            >
+              <p class="font-arCalligraphy text-xl text-maroonInk leading-relaxed mb-1" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+              <p id="innerPreviewCouple" class="font-bnCalligraphy text-3xl text-maroonInk">ইমন ও জিনিয়া</p>
+              <p id="innerPreviewDate" class="text-xs sm:text-sm text-sepiaMuted mt-1 font-medium">২৭ ডিসেম্বর ২০২৬</p>
+              <span class="mt-3 inline-block text-[11px] px-3 py-1 rounded-full bg-maroonInk/10 text-maroonInk font-semibold">
+                নিচে স্ক্রল করে পুরো কার্ড পড়ুন ↓
+              </span>
+            </div>
+
+            <!-- Envelope Front Pocket & Bottom Floral Embroidery -->
+            <div class="absolute inset-0 rounded-2xl bg-[#FDF9F2] z-20 overflow-hidden pointer-events-none">
+              <!-- Outer Stitched Dashed Border -->
+              <div class="absolute inset-2 rounded-xl border-[1.5px] border-dashed border-[#6B161B]/55"></div>
+
+              <!-- Gold Floral Corner Embroidery (Bottom Left & Bottom Right) -->
+              <svg viewBox="0 0 360 360" class="w-full h-full">
+                <!-- Bottom Left Gold Floral Vine -->
+                <g transform="translate(18, 255)" stroke="#9C7138" fill="none" stroke-width="1.3">
+                  <path d="M5 82 Q25 65 55 78 M12 82 Q8 48 24 22" stroke-linecap="round" />
+                  <g transform="translate(24, 58)">
+                    <circle cx="0" cy="0" r="3" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="-8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                    <ellipse cx="8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="14" cy="36" rx="3" ry="6" transform="rotate(-30 14 36)" fill="#D6AE66" />
+                  <ellipse cx="44" cy="72" rx="6" ry="3" transform="rotate(15 44 72)" fill="#D6AE66" />
+                  <ellipse cx="64" cy="80" rx="5" ry="2.5" fill="#D6AE66" />
+                </g>
+
+                <!-- Bottom Right Gold Floral Vine (Mirrored) -->
+                <g transform="translate(342, 255) scale(-1, 1)" stroke="#9C7138" fill="none" stroke-width="1.3">
+                  <path d="M5 82 Q25 65 55 78 M12 82 Q8 48 24 22" stroke-linecap="round" />
+                  <g transform="translate(24, 58)">
+                    <circle cx="0" cy="0" r="3" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="8" rx="3.5" ry="6" fill="#FDF9F2" />
+                    <ellipse cx="-8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                    <ellipse cx="8" cy="0" rx="6" ry="3.5" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="14" cy="36" rx="3" ry="6" transform="rotate(-30 14 36)" fill="#D6AE66" />
+                  <ellipse cx="44" cy="72" rx="6" ry="3" transform="rotate(15 44 72)" fill="#D6AE66" />
+                  <ellipse cx="64" cy="80" rx="5" ry="2.5" fill="#D6AE66" />
+                </g>
+
+                <!-- Bottom Center Small Flower -->
+                <g transform="translate(180, 326)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M-24 4 Q-12 -2 0 2 Q12 -2 24 4" />
+                  <circle cx="0" cy="0" r="2.5" fill="#D6AE66" />
+                  <ellipse cx="0" cy="-6" rx="2.8" ry="4.5" fill="#FDF9F2" />
+                  <ellipse cx="0" cy="6" rx="2.8" ry="4.5" fill="#FDF9F2" />
+                  <ellipse cx="-6" cy="0" rx="4.5" ry="2.8" fill="#FDF9F2" />
+                  <ellipse cx="6" cy="0" rx="4.5" ry="2.8" fill="#FDF9F2" />
+                </g>
+              </svg>
+
+              <!-- Prompt Text Below Seal: সিলটা ছুঁয়ে খুলুন -->
+              <div class="absolute bottom-14 inset-x-0 text-center">
+                <p id="sealPromptLabel" class="font-bnSerif text-base sm:text-lg font-semibold text-sepiaText tracking-wide">
+                  সিলটা ছুঁয়ে খুলুন
+                </p>
+              </div>
+            </div>
+
+            <!-- Envelope Top Triangular Flap (Hinges open on scroll or tap!) -->
+            <div
+              id="envelopeTopFlap"
+              class="envelope-flap-hinge absolute inset-x-0 top-0 h-[62%] z-30 pointer-events-none"
+            >
+              <svg viewBox="0 0 360 225" class="w-full h-full drop-shadow-[0_6px_10px_rgba(61,40,36,0.14)]" preserveAspectRatio="none">
+                <path
+                  d="M2 14 Q2 2 14 2 L346 2 Q358 2 358 14 L358 55 L192 195 Q180 205 168 195 L2 55 Z"
+                  fill="#FDF9F2"
+                  stroke="#D5C2A7"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M10 14 Q10 9 15 9 L345 9 Q350 9 350 14 L350 51 L189 186 Q180 194 171 186 L10 51 Z"
+                  fill="none"
+                  stroke="#6B161B"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 4"
+                  opacity="0.7"
+                />
+
+                <!-- Top Left Gold Floral Corner on Flap -->
+                <g transform="translate(22, 18)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M2 6 Q26 4 46 14 M6 6 Q4 28 14 48" />
+                  <g transform="translate(20, 20)">
+                    <circle cx="0" cy="0" r="2.8" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="-7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                    <ellipse cx="7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="36" cy="11" rx="5" ry="2.5" fill="#D6AE66" />
+                  <ellipse cx="11" cy="36" rx="2.5" ry="5" fill="#D6AE66" />
+                </g>
+
+                <!-- Top Right Gold Floral Corner on Flap -->
+                <g transform="translate(338, 18) scale(-1, 1)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M2 6 Q26 4 46 14 M6 6 Q4 28 14 48" />
+                  <g transform="translate(20, 20)">
+                    <circle cx="0" cy="0" r="2.8" fill="#D6AE66" />
+                    <ellipse cx="0" cy="-7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="0" cy="7" rx="3" ry="5.5" fill="#FDF9F2" />
+                    <ellipse cx="-7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                    <ellipse cx="7" cy="0" rx="5.5" ry="3" fill="#FDF9F2" />
+                  </g>
+                  <ellipse cx="36" cy="11" rx="5" ry="2.5" fill="#D6AE66" />
+                  <ellipse cx="11" cy="36" rx="2.5" ry="5" fill="#D6AE66" />
+                </g>
+
+                <!-- Small Gold Flower Motif Just Above the Wax Seal Tip -->
+                <g transform="translate(180, 144)" stroke="#9C7138" fill="none" stroke-width="1.2">
+                  <path d="M-32 4 Q-16 -4 0 2 Q16 -4 32 4" />
+                  <circle cx="0" cy="0" r="2.6" fill="#D6AE66" />
+                  <ellipse cx="0" cy="-6.5" rx="3" ry="5" fill="#FDF9F2" />
+                  <ellipse cx="0" cy="6.5" rx="3" ry="5" fill="#FDF9F2" />
+                  <ellipse cx="-6.5" cy="0" rx="5" ry="3" fill="#FDF9F2" />
+                  <ellipse cx="6.5" cy="0" rx="5" ry="3" fill="#FDF9F2" />
+                  <ellipse cx="-18" cy="-1" rx="4.5" ry="2.2" transform="rotate(-15 -18 -1)" fill="#D6AE66" />
+                  <ellipse cx="18" cy="-1" rx="4.5" ry="2.2" transform="rotate(15 18 -1)" fill="#D6AE66" />
+                </g>
+              </svg>
+
+              <!-- Couple Calligraphic Names Centered on the Flap: ইমন ও জিনিয়া -->
+              <div class="absolute inset-x-0 top-[34%] text-center px-6">
+                <h2
+                  id="envelopeCoupleNames"
+                  class="font-bnCalligraphy text-3xl sm:text-[34px] text-maroonInk drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]"
+                >
+                  ইমন ও জিনিয়া
+                </h2>
+              </div>
+            </div>
+
+            <!-- Horizontal Crimson Twine Strings Tied Across Envelope -->
+            <div
+              id="crimsonTwineLayer"
+              class="absolute inset-x-0 top-[54%] -translate-y-1/2 h-8 z-35 pointer-events-none transition-opacity duration-300"
+            >
+              <svg viewBox="0 0 360 32" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                <path d="M-4 13 Q90 16 155 16" stroke="#7A1513" stroke-width="2.2" fill="none" />
+                <path d="M-4 18 Q90 20 155 17" stroke="#9B1F1C" stroke-width="1.6" fill="none" />
+                <path d="M205 16 Q270 15 364 12" stroke="#7A1513" stroke-width="2.2" fill="none" />
+                <path d="M205 17 Q270 19 364 17" stroke="#9B1F1C" stroke-width="1.6" fill="none" />
+              </svg>
+            </div>
+
+            <!-- 3D Glossy Crimson Wax Seal with Gold 6-Petal Flower Stamp -->
+            <div
+              id="waxSealAnchor"
+              class="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40"
+            >
+              <button
+                id="waxSealButton"
+                type="button"
+                class="crimson-wax-seal"
+                aria-label="সিলটা ছুঁয়ে খুলুন - Open Invitation"
+              >
+                <div class="crimson-wax-seal-inner">
+                  <svg viewBox="0 0 48 48" class="w-9 h-9 text-[#E5BE75]">
+                    <g fill="none" stroke="currentColor" stroke-width="1.7">
+                      <ellipse cx="24" cy="13" rx="3.5" ry="6.5" />
+                      <ellipse cx="24" cy="35" rx="3.5" ry="6.5" />
+                      <ellipse cx="14.5" cy="18.5" rx="3.5" ry="6.5" transform="rotate(-60 14.5 18.5)" />
+                      <ellipse cx="33.5" cy="29.5" rx="3.5" ry="6.5" transform="rotate(-60 33.5 29.5)" />
+                      <ellipse cx="33.5" cy="18.5" rx="3.5" ry="6.5" transform="rotate(60 33.5 18.5)" />
+                      <ellipse cx="14.5" cy="29.5" rx="3.5" ry="6.5" transform="rotate(60 14.5 29.5)" />
+                    </g>
+                    <circle cx="24" cy="24" r="3.2" fill="currentColor" />
+                  </svg>
+                </div>
+
+                <svg id="waxCrackLines" viewBox="0 0 80 80" class="absolute inset-0 w-full h-full opacity-0 pointer-events-none transition-opacity duration-200">
+                  <path d="M40 5 L36 26 L46 40 L34 55 L42 75" stroke="#2D0404" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Hint at bottom of Screen 1 -->
+        <p id="scrollDownCue" class="mt-4 text-xs text-sepiaMuted flex items-center gap-1.5 animate-pulse">
+          <span>নিচে স্ক্রল করুন অথবা সিলে ট্যাপ করুন</span>
+          <span>↓</span>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: FAMILY INVITATION CARD RIGHT AFTER ENVELOPE              -->
+    <!-- =================================================================== -->
+    <section id="familyCardSection" class="story-reveal is-shown pt-6 pb-12">
+
+      <!-- Couple Sitting Together Side-by-Side on Top Edge of the Invitation Card -->
+      <div class="relative z-20 -mb-11 w-[220px] sm:w-[240px] mx-auto pointer-events-none select-none">
+        <svg viewBox="0 0 240 165" class="w-full h-auto overflow-visible" aria-label="Bride and groom sitting together on the edge of the invitation card">
+          <!-- BRIDE SITTING ON LEFT -->
+          <g transform="translate(24, 12)">
+            <path d="M24 22 C8 38, 6 78, 12 108 L68 108 L64 46 Z" fill="#8E191E" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M24 24 C11 39, 9 78, 15 106" fill="none" stroke="#E2B866" stroke-width="2" stroke-dasharray="3 2" />
+
+            <path d="M36 108 L38 142" stroke="#EBB796" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M48 108 L50 142" stroke="#EBB796" stroke-width="6.5" stroke-linecap="round" />
+            <ellipse cx="37" cy="144" rx="6" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="51" cy="144" rx="6" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+
+            <circle cx="19" cy="40" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="18" cy="46" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+
+            <circle cx="38" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M33 35 Q36 32 39 35" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M43 35 Q46 32 49 35" fill="none" stroke="#2E1B18" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M37 42 Q41 45 45 42" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+
+            <g transform="translate(38, 76)">
+              <circle cx="-4" cy="-3" r="4" fill="#B93429" />
+              <circle cx="4" cy="-3" r="4" fill="#E5B95C" />
+              <circle cx="0" cy="-6" r="4.5" fill="#FFFDF9" />
+            </g>
+          </g>
+
+          <!-- GROOM SITTING ON RIGHT -->
+          <g transform="translate(96, 8)">
+            <path d="M22 36 C16 20, 48 12, 60 26 C66 34, 60 44, 44 44 C30 44, 22 40, 22 36 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="40" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="34" cy="36" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="46" cy="36" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <line x1="39" y1="36" x2="41" y2="36" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M36 43 Q40 46 44 43" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+
+            <path d="M22 52 L58 52 L64 108 L18 108 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M26 52 L24 98 L33 98 L34 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.3" />
+            <path d="M52 52 L56 98 L47 98 L45 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.3" />
+
+            <path d="M34 108 L44 142" stroke="#F5ECD9" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M46 108 L34 142" stroke="#F5ECD9" stroke-width="7.5" stroke-linecap="round" />
+            <ellipse cx="33" cy="145" rx="7.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="46" cy="145" rx="7.5" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Stitched Cream Invitation Card Body -->
+      <article class="stitched-paper rounded-2xl px-6 pt-14 pb-10 text-center">
+        <p id="bismillahText" class="font-arCalligraphy text-2xl sm:text-3xl text-maroonInk leading-relaxed mb-2" dir="rtl">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <h3 id="bothFamiliesHeading" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk mb-5">
+          ইমনের পরিবারের পক্ষ থেকে
+        </h3>
+
+        <!-- Groom Parents & Full Groom Name -->
+        <div class="space-y-1">
+          <p id="groomParentsDisplay" class="text-xs sm:text-sm text-sepiaText leading-relaxed">
+            পিতা: ডাঃ মোঃ মোনাজুল হক ও মাতা: মোছাঃ শাহানা জামান
+          </p>
+          <p id="groomNameCardDisplay" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk pt-0.5">
+            মোঃ মনজুরুল হক (ইমন)
+          </p>
+        </div>
+
+        <!-- Gold Floral Divider -->
+        <div class="my-4 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 180 34" class="w-40 h-8">
+            <g stroke="#9C7138" fill="none" stroke-width="1.3">
+              <path d="M18 20 Q55 12 90 17 Q125 12 162 20" />
+              <circle cx="90" cy="16" r="3" fill="#D6AE66" />
+              <ellipse cx="90" cy="8" rx="3.2" ry="6" fill="#FDF9F2" />
+              <ellipse cx="90" cy="24" rx="3.2" ry="6" fill="#FDF9F2" />
+              <ellipse cx="82" cy="16" rx="6" ry="3.2" fill="#FDF9F2" />
+              <ellipse cx="98" cy="16" rx="6" ry="3.2" fill="#FDF9F2" />
+              <ellipse cx="64" cy="15" rx="6" ry="2.8" transform="rotate(-15 64 15)" fill="#D6AE66" />
+              <ellipse cx="116" cy="15" rx="6" ry="2.8" transform="rotate(15 116 15)" fill="#D6AE66" />
+              <ellipse cx="42" cy="17" rx="5" ry="2.4" transform="rotate(-8 42 17)" fill="#D6AE66" />
+              <ellipse cx="138" cy="17" rx="5" ry="2.4" transform="rotate(8 138 17)" fill="#D6AE66" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bride Parents & Full Bride Name -->
+        <div class="space-y-1">
+          <p id="brideParentsDisplay" class="text-xs sm:text-sm text-sepiaText leading-relaxed">
+            পিতা: মোঃ আমজাদ হোসেন সরকার ও মাতা: মোছাঃ শাহীনুর আক্তার
+          </p>
+          <p id="brideNameCardDisplay" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk pt-0.5">
+            আফছানুর আক্তার (জিনিয়া)
+          </p>
+        </div>
+
+        <!-- Blessing Message -->
+        <p id="cardBlessingNote" class="mt-6 text-xs sm:text-sm text-sepiaText leading-relaxed max-w-xs mx-auto">
+          ওদের নতুন জীবনের শুরুতে আপনাকে পাশে চাই। আপনার দোয়া ছাড়া আয়োজনটা পুরো হবে না।
+        </p>
+
+        <!-- Bottom Corner Gold Floral Motifs -->
+        <div class="mt-4 flex items-center justify-between px-1 opacity-85" aria-hidden="true">
+          <svg viewBox="0 0 70 45" class="w-14 h-9">
+            <g stroke="#9C7138" fill="none" stroke-width="1.2">
+              <path d="M4 38 Q22 30 48 36 M8 38 Q6 18 18 6" />
+              <circle cx="18" cy="24" r="2.5" fill="#D6AE66" />
+              <ellipse cx="18" cy="18" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="18" cy="30" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="12" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+              <ellipse cx="24" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+            </g>
+          </svg>
+          <svg viewBox="0 0 70 45" class="w-14 h-9 scale-x-[-1]">
+            <g stroke="#9C7138" fill="none" stroke-width="1.2">
+              <path d="M4 38 Q22 30 48 36 M8 38 Q6 18 18 6" />
+              <circle cx="18" cy="24" r="2.5" fill="#D6AE66" />
+              <ellipse cx="18" cy="18" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="18" cy="30" rx="2.6" ry="4.5" fill="#FDF9F2" />
+              <ellipse cx="12" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+              <ellipse cx="24" cy="24" rx="4.5" ry="2.6" fill="#FDF9F2" />
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: ANNOUNCEMENT ("বৌভাত")                                  -->
+    <!-- =================================================================== -->
+    <section id="announcementSection" class="story-reveal pt-10 pb-14 text-center">
+      <!-- Illustration: Bride in red saree pulling groom along by his red shawl! -->
+      <div class="w-[290px] sm:w-[320px] mx-auto mb-5 animate-soft-bob">
+        <svg viewBox="0 0 340 200" class="w-full h-auto" aria-label="Bride playfully pulling groom along by his red shawl">
+          <!-- Ground soft shadow -->
+          <ellipse cx="170" cy="184" rx="125" ry="7" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- BRIDE WALKING AHEAD (Left) -->
+          <g transform="translate(42, 22)">
+            <path
+              d="M52 24 C78 18, 108 16, 128 22 C115 36, 95 44, 68 46 Z"
+              fill="#9E1F24"
+              stroke="#3D2824"
+              stroke-width="1.8"
+            />
+            <path d="M56 26 C80 21, 105 20, 123 23" fill="none" stroke="#E2B866" stroke-width="1.8" stroke-dasharray="3 2" />
+
+            <path
+              d="M34 76 L22 148 L78 148 L66 76 Z"
+              fill="#8E191E"
+              stroke="#3D2824"
+              stroke-width="2"
+            />
+            <path d="M23 142 L77 142" stroke="#E2B866" stroke-width="4" />
+            <path d="M44 82 L38 147 M52 82 L50 147 M60 82 L63 147" stroke="#5E0E12" stroke-width="1.5" />
+            <path d="M36 58 L64 88 L56 96 L32 68 Z" fill="#A62126" stroke="#E2B866" stroke-width="1.5" />
+
+            <ellipse cx="28" cy="153" rx="8" ry="4" fill="#EBB796" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="70" cy="153" rx="8" ry="4" fill="#EBB796" stroke="#3D2824" stroke-width="1.6" />
+
+            <circle cx="48" cy="36" r="18" fill="#2E1B18" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="51" cy="38" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="34" cy="40" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="33" cy="46" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="56" cy="37" r="2" fill="#2E1B18" />
+            <path d="M54 44 Q58 47 61 44" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+
+            <path d="M34 64 L18 76" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+            <g transform="translate(14, 72)">
+              <path d="M0 6 L-5 16 L5 16 Z" fill="#D6AE66" stroke="#3D2824" stroke-width="1.3" />
+              <circle cx="-4" cy="2" r="4" fill="#B93429" />
+              <circle cx="4" cy="2" r="4" fill="#E5B95C" />
+              <circle cx="0" cy="-2" r="4.5" fill="#FFFDF9" />
+            </g>
+
+            <path d="M64 66 L94 74" stroke="#F6CEB2" stroke-width="5" stroke-linecap="round" />
+            <circle cx="95" cy="74" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+          </g>
+
+          <!-- STRETCHED RED SHAWL CONNECTING BRIDE'S HAND TO GROOM -->
+          <path
+            d="M137 96 Q175 94 218 72 L226 82 Q180 104 137 98 Z"
+            fill="#9E1F24"
+            stroke="#3D2824"
+            stroke-width="1.8"
+          />
+          <path d="M142 97 Q180 98 221 76" fill="none" stroke="#E2B866" stroke-width="1.4" stroke-dasharray="3 2" />
+
+          <!-- GROOM BEING PULLED PLAYFULLY (Right) -->
+          <g transform="translate(196, 16)">
+            <path d="M36 96 L14 148 L25 151 L48 102 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M54 96 L78 144 L67 148 L45 102 Z" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+            <ellipse cx="14" cy="152" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="76" cy="148" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+
+            <path d="M28 56 L66 56 L74 106 L22 106 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+            <path d="M32 56 L58 56 L42 74 L26 66 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.6" />
+
+            <path d="M28 64 L8 52" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" />
+            <path d="M28 64 L8 52" stroke="#3D2824" stroke-width="1.8" fill="none" />
+            <circle cx="6" cy="51" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+
+            <path d="M66 64 L88 56" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" />
+            <path d="M66 64 L88 56" stroke="#3D2824" stroke-width="1.8" fill="none" />
+            <circle cx="90" cy="55" r="4" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.5" />
+
+            <path d="M28 34 C24 16, 62 12, 66 32 C68 42, 60 48, 46 48 C34 48, 28 42, 28 34 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="46" cy="38" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="40" cy="37" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="52" cy="37" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <line x1="45.5" y1="37" x2="46.5" y2="37" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M41 45 Q46 51 51 45 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.2" />
+            <line x1="30" y1="12" x2="26" y2="6" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="42" y1="9" x2="42" y2="3" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Calligraphic Heading: বৌভাত -->
+      <h2
+        id="weAreGettingMarriedHeading"
+        class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk leading-tight"
+      >
+        বৌভাত
+      </h2>
+
+      <!-- Couple Names: ইমন ও জিনিয়া -->
+      <p
+        id="announceCoupleNames"
+        class="font-bnSerif text-xl sm:text-2xl font-bold text-sepiaText mt-1.5"
+      >
+        ইমন ও জিনিয়া
+      </p>
+
+      <!-- Bouvat Date: ২৭ ডিসেম্বর ২০২৬ -->
+      <p
+        id="announceDateCity"
+        class="font-bnSerif text-base sm:text-lg font-semibold text-sepiaText mt-1"
+      >
+        ২৭ ডিসেম্বর ২০২৬
+      </p>
+
+      <!-- Bangla Calendar Date: ১২ পৌষ ১৪৩৩ বঙ্গাব্দ -->
+      <p
+        id="announceBanglaDate"
+        class="text-xs sm:text-sm text-sepiaMuted mt-0.5"
+      >
+        ১২ পৌষ ১৪৩৩ বঙ্গাব্দ
+      </p>
+
+      <!-- Live Countdown Clock Right Below Bangla Date -->
+      <div id="bidaiCountdownBox" class="mt-6 pt-4 border-t border-goldEmbroidery/25 max-w-[310px] mx-auto">
+        <p id="countdownHeading" class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk mb-3">
+          আর মাত্র
+        </p>
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="text-center">
+            <div id="cdDays" class="font-bnSerif text-2xl sm:text-3xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+              ০০
+            </div>
+            <span class="block text-[11px] sm:text-xs text-sepiaMuted mt-1">দিন</span>
+          </div>
+          <div class="text-center">
+            <div id="cdHours" class="font-bnSerif text-2xl sm:text-3xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+              ০০
+            </div>
+            <span class="block text-[11px] sm:text-xs text-sepiaMuted mt-1">ঘণ্টা</span>
+          </div>
+          <div class="text-center">
+            <div id="cdMinutes" class="font-bnSerif text-2xl sm:text-3xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+              ০০
+            </div>
+            <span class="block text-[11px] sm:text-xs text-sepiaMuted mt-1">মিনিট</span>
+          </div>
+          <div class="text-center">
+            <div id="cdSeconds" class="font-bnSerif text-2xl sm:text-3xl font-bold text-sepiaText pb-1 border-b border-sepiaText/30">
+              ০০
+            </div>
+            <span class="block text-[11px] sm:text-xs text-sepiaMuted mt-1">সেকেন্ড</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 5: SINGLE EVENT ITINERARY ("কবে, কোথায়" — বৌভাত)          -->
+    <!-- =================================================================== -->
+    <section id="eventsItinerarySection" class="py-8">
+      <div class="text-center mb-6 story-reveal">
+        <h2 id="eventsSectionHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk">
+          কবে, কোথায়
+        </h2>
+        <p id="eventsCountSubtitle" class="text-xs sm:text-sm text-sepiaMuted mt-1">
+          আপনি বৌভাত অনুষ্ঠানে আমন্ত্রিত
+        </p>
+      </div>
+
+      <!-- Single Bouvat Card Container -->
+      <div id="eventsListContainer" class="space-y-10"></div>
+    </section>
+
+    <!-- Looping Maroon Thread Divider -->
+    <div class="w-full py-3 overflow-hidden" aria-hidden="true">
+      <svg viewBox="0 0 420 55" class="w-full h-11 overflow-visible">
+        <path
+          d="M-10 34 C95 36, 175 18, 208 6 C224 0, 236 12, 214 26 C192 40, 178 24, 196 10 C216 -4, 315 34, 430 30"
+          fill="none"
+          stroke="#7C1B21"
+          stroke-width="1.5"
+        />
+      </svg>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 6: SINGLE PHOTO SLOT ("আমরা দুজন")                          -->
+    <!-- =================================================================== -->
+    <section id="memoriesSection" class="story-reveal py-8 text-center">
+      <!-- Illustration: Couple holding an ornate gold picture frame around their faces -->
+      <div class="w-[215px] sm:w-[235px] mx-auto mb-3">
+        <svg viewBox="0 0 240 225" class="w-full h-auto" aria-label="Bride and groom smiling together through a golden picture frame">
+          <ellipse cx="120" cy="212" rx="85" ry="6" fill="rgba(61, 40, 36, 0.1)" />
+
+          <!-- Couple Bodies Standing Behind Frame -->
+          <!-- Bride (Left) -->
+          <g transform="translate(46, 36)">
+            <path d="M16 48 L56 48 L64 166 L10 166 Z" fill="#8E191E" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M11 158 L63 158" stroke="#E2B866" stroke-width="3.5" />
+            <circle cx="36" cy="28" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="19" cy="32" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="18" cy="38" r="4" fill="#FFFDF9" stroke="#3D2824" stroke-width="1.2" />
+            <circle cx="32" cy="27" r="2" fill="#2E1B18" />
+            <circle cx="42" cy="27" r="2" fill="#2E1B18" />
+            <path d="M33 34 Q37 38 41 34" fill="none" stroke="#3D2824" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Groom (Right) -->
+          <g transform="translate(114, 30)">
+            <rect x="20" y="114" width="11" height="56" rx="4" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.6" />
+            <rect x="40" y="114" width="11" height="56" rx="4" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="24" cy="172" rx="8" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+            <ellipse cx="47" cy="172" rx="8" ry="4" fill="#8C5327" stroke="#3D2824" stroke-width="1.5" />
+
+            <path d="M14 52 L58 52 L64 118 L10 118 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="1.8" />
+            <path d="M18 52 L17 110 L27 110 L28 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+            <path d="M46 52 L51 110 L41 110 L39 52 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.4" />
+
+            <path d="M16 28 C12 10, 54 8, 58 26 C60 36, 50 42, 36 42 C22 42, 16 36, 16 28 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="36" cy="32" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+            <circle cx="30" cy="32" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <circle cx="42" cy="32" r="5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+            <path d="M31 39 Q36 44 41 39" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Ornate Gold Picture Frame Held Around Their Faces -->
+          <g transform="translate(46, 26)">
+            <rect
+              x="0"
+              y="0"
+              width="148"
+              height="74"
+              rx="6"
+              fill="none"
+              stroke="#D6AE66"
+              stroke-width="9"
+            />
+            <rect
+              x="0"
+              y="0"
+              width="148"
+              height="74"
+              rx="6"
+              fill="none"
+              stroke="#6E4E1B"
+              stroke-width="1.6"
+            />
+            <rect
+              x="5"
+              y="5"
+              width="138"
+              height="64"
+              rx="3"
+              fill="none"
+              stroke="#6E4E1B"
+              stroke-width="1.2"
+            />
+            <!-- Hands Holding Left & Right Edges of Frame -->
+            <ellipse cx="-2" cy="54" rx="5.5" ry="6" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.6" />
+            <ellipse cx="150" cy="54" rx="5.5" ry="6" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.6" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Heading: আমরা দুজন -->
+      <h2 id="memoriesHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk mb-5">
+        আমরা দুজন
+      </h2>
+
+      <!-- Single Photo Slot Container -->
+      <div id="photoGalleryGrid" class="max-w-[270px] mx-auto px-1">
+        <!-- Populated dynamically with the couple illustration -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 7: SIMPLE ATTENDANCE RESPONSE ("আপনি কি আসছেন?")            -->
+    <!-- =================================================================== -->
+    <section id="rsvpPostboxSection" class="story-reveal pt-10 pb-8">
+      <!-- Heading: আপনি কি আসছেন? -->
+      <div class="text-center mb-5">
+        <h2 id="rsvpMainHeading" class="font-bnCalligraphy text-3xl sm:text-4xl text-maroonInk">
+          আপনি আসছেন তো?
+        </h2>
+      </div>
+
+      <!-- Stitched Cream Attendance Card -->
+      <form id="rsvpLetterForm" class="stitched-paper rounded-2xl p-6 sm:p-7 space-y-5">
+        <!-- Two Attendance Toggle Buttons: হ্যাঁ, আসছি | পারছি না -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            type="button"
+            id="attendYesBtn"
+            data-attending="yes"
+            class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-maroonInk text-paperCard border-maroonInk shadow-sm"
+          >
+            হ্যাঁ, আসছি
+          </button>
+          <button
+            type="button"
+            id="attendNoBtn"
+            data-attending="no"
+            class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-transparent text-sepiaText border-sepiaText/30 hover:border-maroonInk"
+          >
+            পারছি না
+          </button>
+        </div>
+
+        <!-- Full-Width Deep Maroon Submit Button: নিশ্চিত করুন -->
+        <button
+          type="submit"
+          id="submitLetterBtn"
+          class="w-full py-3 rounded-lg bg-maroonInk hover:bg-maroonDeep text-paperCard font-bnSerif font-semibold text-sm sm:text-base shadow-md transition active:scale-[0.99] cursor-pointer"
+        >
+          নিশ্চিত করুন
+        </button>
+
+        <p id="attendanceStatusNote" class="text-center text-xs text-sepiaMuted"></p>
+      </form>
+
+      <!-- Clean Footer without Share/Edit buttons -->
+      <footer class="mt-14 pt-6 border-t border-goldEmbroidery/30 text-center">
+        <p id="footerCreditNote" class="text-xs text-sepiaMuted">
+          ভালোবাসায় তৈরি অনলাইন বিয়ের আমন্ত্রণপত্র
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX MODAL FOR VIEWING THE SINGLE COUPLE PHOTO FULL-SCREEN       -->
+  <!-- ===================================================================== -->
+  <div
+    id="photoLightbox"
+    class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-md w-full bg-white p-3 pb-6 rounded-lg shadow-2xl">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-maroonInk text-white font-bold text-sm flex items-center justify-center shadow cursor-pointer"
+        aria-label="Close image preview"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="আমরা দুজন" class="w-full h-auto max-h-[72vh] object-cover rounded" />
+      <p id="lightboxCaption" class="text-center font-bnSerif text-sm text-sepiaText mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: ANIMATIONS, COUNTDOWN, BOUVAT EVENT, SINGLE PHOTO  -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Default wedding configuration focused exclusively on the groom's side Bouvat ceremony
+      const DEFAULT_CONFIG = {
+        groomShortBn: 'ইমন',
+        brideShortBn: 'জিনিয়া',
+        groomFullBn: 'মোঃ মনজুরুল হক (ইমন)',
+        brideFullBn: 'আফছানুর আক্তার (জিনিয়া)',
+        groomParents: 'পিতা: ডাঃ মোঃ মোনাজুল হক ও মাতা: মোছাঃ শাহানা জামান',
+        brideParents: 'পিতা: মোঃ আমজাদ হোসেন সরকার ও মাতা: মোছাঃ শাহীনুর আক্তার',
+        blessingNote: 'ওদের নতুন জীবনের শুরুতে আপনাকে পাশে চাই। আপনার দোয়া ছাড়া আয়োজনটা পুরো হবে না।',
+        dateCityBn: '২৭ ডিসেম্বর ২০২৬',
+        banglaDate: '১২ পৌষ ১৪৩৩ বঙ্গাব্দ',
+        countdownTarget: '2026-12-27T13:00',
+        event: {
+          id: 'bouvat',
+          titleBn: 'বৌভাত',
+          taglineBn: 'ভালোবাসা ও দোয়ার সাথে ইমন ও জিনিয়ার বৌভাত আয়োজন',
+          dateBn: 'রবিবার, ২৭ ডিসেম্বর ২০২৬',
+          timeBn: 'দুপুর ১টা',
+          venueBn: 'অনুষ্ঠানস্থলঃ সৈয়দ কমিউনিটি সেন্টার, গাইবান্ধা।',
+          mapUrl: 'https://maps.app.goo.gl/YdVA22RcSq7jRVrDA?g_st=',
+          accentColor: '#7C1B21',
+          isoStart: '20261227T130000',
+          isoEnd: '20261227T180000'
+        },
+        photo: {
+          url: './pic.jpeg',
+          captionBn: 'পিপ! পিপ! সাইড প্লিজ।'
+        }
+      };
+
+      const STORAGE_KEY_CONFIG = 'biyer_card_bouvat_groom_v1';
+      const STORAGE_KEY_RESPONSES = 'biyer_card_attendance_v1';
+      let attendingChoice = 'yes';
+      let config = loadConfig();
+      let responses = loadResponses();
+      let toastTimeout = null;
+
+      // Display a subtle non-blocking toast message
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const textEl = document.getElementById('toastText');
+        if (!container || !textEl) return;
+        textEl.textContent = msg;
+        container.classList.remove('opacity-0', '-translate-y-2');
+        container.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          container.classList.remove('opacity-100', 'translate-y-0');
+          container.classList.add('opacity-0', '-translate-y-2');
+        }, 2800);
+      }
+
+      // Convert ASCII digits to Bengali numerals
+      function toBnDigits(input) {
+        const bnMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(input).replace(/\d/g, (d) => bnMap[Number(d)]);
+      }
+
+      // Load saved configuration from localStorage safely
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_CONFIG);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              ...DEFAULT_CONFIG,
+              ...parsed,
+              event: { ...DEFAULT_CONFIG.event, ...(parsed.event || {}) },
+              photo: { ...DEFAULT_CONFIG.photo, ...(parsed.photo || {}) }
+            };
+          }
+        } catch (e) {
+          console.warn('LocalStorage read skipped:', e);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      }
+
+      // Save configuration to localStorage safely
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
+        } catch (e) {
+          console.warn('LocalStorage save skipped:', e);
+        }
+      }
+
+      // Load saved attendance responses from localStorage
+      function loadResponses() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_RESPONSES);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      // Save attendance responses to localStorage
+      function saveResponses() {
+        try {
+          localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(responses));
+        } catch (e) {}
+      }
+
+      // Return SVG artwork for Bouvat celebration
+      function getBouvatSvg() {
+        return `
+          <svg viewBox="0 0 260 215" class="w-full h-auto" aria-label="বৌভাত অনুষ্ঠান">
+            <ellipse cx="130" cy="202" rx="95" ry="6" fill="rgba(61,40,36,0.1)" />
+            <g transform="translate(34, 18)">
+              <path d="M22 60 L66 60 L76 168 L18 168 Z" fill="#8E191E" stroke="#3D2824" stroke-width="2" />
+              <path d="M19 161 L75 161" stroke="#E2B866" stroke-width="4" />
+              <path d="M24 20 C8 36, 8 92, 16 124 L66 112 L58 22 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.8" />
+              <circle cx="42" cy="36" r="15" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+              <circle cx="42" cy="25" r="2.8" fill="#E5B95C" />
+              <path d="M38 35 Q41 32 44 35" fill="none" stroke="#2E1B18" stroke-width="1.7" />
+              <path d="M47 35 Q50 32 53 35" fill="none" stroke="#2E1B18" stroke-width="1.7" />
+              <path d="M42 42 Q46 45 50 42" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+              <ellipse cx="36" cy="172" rx="7" ry="3.5" fill="#EBB796" stroke="#3D2824" stroke-width="1.5" />
+            </g>
+            <g transform="translate(124, 12)">
+              <rect x="26" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+              <rect x="46" y="122" width="12" height="54" rx="5" fill="#F5ECD9" stroke="#3D2824" stroke-width="1.8" />
+              <ellipse cx="30" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+              <ellipse cx="54" cy="178" rx="9" ry="4.5" fill="#8C5327" stroke="#3D2824" stroke-width="1.6" />
+              <path d="M18 64 L66 64 L72 130 L14 130 Z" fill="#FFFDF8" stroke="#3D2824" stroke-width="2" />
+              <path d="M24 64 L22 122 L34 122 L35 64 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+              <path d="M52 64 L58 122 L46 122 L44 64 Z" fill="#9E1F24" stroke="#3D2824" stroke-width="1.5" />
+              <path d="M20 40 C16 18, 60 14, 66 36 C68 46, 58 54, 42 54 C28 54, 20 46, 20 40 Z" fill="#3A231D" stroke="#3D2824" stroke-width="1.8" />
+              <circle cx="42" cy="42" r="16" fill="#F6CEB2" stroke="#3D2824" stroke-width="1.8" />
+              <circle cx="36" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+              <circle cx="48" cy="41" r="5.5" fill="none" stroke="#3D2824" stroke-width="1.6" />
+              <path d="M38 50 Q42 54 46 50" fill="none" stroke="#3D2824" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <path d="M90 88 Q122 116 154 88" fill="none" stroke="#FFFDF9" stroke-width="7" stroke-linecap="round" />
+            <path d="M90 88 Q122 116 154 88" fill="none" stroke="#B93429" stroke-width="3.5" stroke-dasharray="4 4" stroke-linecap="round" />
+          </svg>`;
+      }
+
+      // Download .ics calendar file for the Bouvat event
+      function downloadEventIcs(ev) {
+        try {
+          const title = `${ev.titleBn} - ${config.groomShortBn} ও ${config.brideShortBn}`;
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Online Biyer Card//BN',
+            'BEGIN:VEVENT',
+            `UID:${ev.id}-${Date.now()}@biyercard`,
+            `DTSTAMP:${ev.isoStart}Z`,
+            `DTSTART:${ev.isoStart}`,
+            `DTEND:${ev.isoEnd}`,
+            `SUMMARY:${title}`,
+            `LOCATION:${ev.venueBn}`,
+            `DESCRIPTION:${ev.taglineBn}`,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bouvat-onusthan.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে!');
+        } catch (err) {
+          showToast('ক্যালেন্ডার তৈরি করা যায়নি');
+        }
+      }
+
+      // Render the Bouvat event card
+      function renderBouvatEvent() {
+        const container = document.getElementById('eventsListContainer');
+        if (!container) return;
+        const ev = config.event;
+
+        container.innerHTML = `
+          <article class="story-reveal is-shown text-center px-2">
+            <div class="w-[235px] sm:w-[255px] mx-auto mb-2">
+              ${getBouvatSvg()}
+            </div>
+            <h3 class="font-bnCalligraphy text-2xl sm:text-3xl text-maroonInk">
+              ${escapeHtml(ev.titleBn)}
+            </h3>
+            <p class="text-xs sm:text-sm text-sepiaMuted mt-1 max-w-xs mx-auto">
+              ${escapeHtml(ev.taglineBn)}
+            </p>
+            <div class="mt-3 space-y-0.5">
+              <p class="font-bnSerif text-sm sm:text-base font-bold text-sepiaText">
+                ${escapeHtml(ev.dateBn)}
+              </p>
+              <p class="font-bnSerif text-sm font-semibold text-sepiaText">
+                ${escapeHtml(ev.timeBn)}
+              </p>
+              <p class="text-xs text-sepiaMuted">
+                ${escapeHtml(ev.venueBn)}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-2.5">
+              <a
+                href="${escapeHtml(ev.mapUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-lg bg-paperCard border border-sepiaText/25 text-xs font-semibold text-sepiaText hover:border-maroonInk hover:text-maroonInk transition"
+              >
+                📍 ম্যাপে দেখুন
+              </a>
+              <button
+                type="button"
+                id="downloadBouvatIcsBtn"
+                class="px-3.5 py-2 rounded-lg bg-paperCard border border-sepiaText/25 text-xs font-semibold text-sepiaText hover:border-maroonInk hover:text-maroonInk transition cursor-pointer"
+              >
+                📅 ক্যালেন্ডারে রাখুন
+              </button>
+            </div>
+          </article>
+        `;
+
+        const icsBtn = document.getElementById('downloadBouvatIcsBtn');
+        if (icsBtn) {
+          icsBtn.addEventListener('click', () => downloadEventIcs(ev));
+        }
+      }
+
+      // Render single photo slot for "আমরা দুজন"
+      function renderSinglePhoto() {
+        const grid = document.getElementById('photoGalleryGrid');
+        if (!grid) return;
+
+        const cap = 'আমরা দুজন';
+        const photoUrl = config.photo && config.photo.url ? config.photo.url : DEFAULT_CONFIG.photo.url;
+
+        grid.innerHTML = `
+          <button type="button" id="singlePhotoCardBtn" class="polaroid-card text-left cursor-pointer w-full -rotate-1">
+            <div class="aspect-[9/16] w-full overflow-hidden rounded-[2px] bg-paperWarm">
+              <img
+                src="${escapeHtml(photoUrl)}"
+                alt="${escapeHtml(cap)}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/450x800/FAF5EE/6B161B?text=Amra+Dujon'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <p class="mt-2 text-center font-bnSerif text-xs text-sepiaMuted">
+              ${escapeHtml(cap)}
+            </p>
+          </button>
+        `;
+
+        const cardBtn = document.getElementById('singlePhotoCardBtn');
+        if (cardBtn) {
+          cardBtn.addEventListener('click', () => {
+            const lb = document.getElementById('photoLightbox');
+            document.getElementById('lightboxImg').src = photoUrl;
+            document.getElementById('lightboxCaption').textContent = cap;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+          });
+        }
+      }
+
+      // Render attendance summary counts
+      function renderAttendanceSummary() {
+        const statusEl = document.getElementById('attendanceStatusNote');
+        if (!statusEl) return;
+        const yesCount = responses.filter((r) => r.attending === 'yes').length;
+        const noCount = responses.filter((r) => r.attending === 'no').length;
+        if (yesCount === 0 && noCount === 0) {
+          statusEl.textContent = '';
+          return;
+        }
+        statusEl.textContent = `রেকর্ডকৃত সাড়া: আসছেন ${toBnDigits(yesCount)} জন • পারছেন না ${toBnDigits(noCount)} জন`;
+      }
+
+      // Escape HTML special characters
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Safely set textContent if element exists
+      function setTextIfExists(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      // Update UI texts and sections
+      function updateAllUI() {
+        const couplePair = `${config.groomShortBn} ও ${config.brideShortBn}`;
+        document.title = `${couplePair} — বৌভাত অনুষ্ঠান`;
+
+        setTextIfExists('heroEnvelopeHeading', 'একটা দাওয়াত আছে');
+        setTextIfExists('envelopeCoupleNames', couplePair);
+        setTextIfExists('innerPreviewCouple', couplePair);
+        setTextIfExists('innerPreviewDate', config.dateCityBn);
+        setTextIfExists('sealPromptLabel', 'সিলটা ছুঁয়ে খুলুন');
+
+        setTextIfExists('weAreGettingMarriedHeading', 'বৌভাত');
+        setTextIfExists('announceCoupleNames', couplePair);
+        setTextIfExists('announceDateCity', config.dateCityBn);
+        setTextIfExists('announceBanglaDate', config.banglaDate);
+
+        setTextIfExists('bismillahText', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ');
+        setTextIfExists('bothFamiliesHeading', 'ইমনের পরিবারের পক্ষ থেকে');
+        setTextIfExists('groomParentsDisplay', config.groomParents);
+        setTextIfExists('groomNameCardDisplay', config.groomFullBn);
+        setTextIfExists('brideParentsDisplay', config.brideParents);
+        setTextIfExists('brideNameCardDisplay', config.brideFullBn);
+        setTextIfExists('cardBlessingNote', config.blessingNote);
+
+        setTextIfExists('countdownHeading', 'আর মাত্র');
+        setTextIfExists('countdownSubtext', 'ওর আর তর সইছে না');
+
+        setTextIfExists('eventsSectionHeading', 'কবে, কোথায়');
+        renderBouvatEvent();
+
+        setTextIfExists('memoriesHeading', 'আমরা দুজন');
+        renderSinglePhoto();
+        renderAttendanceSummary();
+
+        updateCountdownClock();
+      }
+
+      // Scroll-driven and tap-driven envelope seal animation
+      const envelopeSection = document.getElementById('envelopeScrollSection');
+      const flapEl = document.getElementById('envelopeTopFlap');
+      const sealAnchor = document.getElementById('waxSealAnchor');
+      const crackLines = document.getElementById('waxCrackLines');
+      const twineLayer = document.getElementById('crimsonTwineLayer');
+      const peekingCouple = document.getElementById('peekingCoupleContainer');
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function updateEnvelopeAnimation() {
+        if (!envelopeSection) return;
+        const rect = envelopeSection.getBoundingClientRect();
+        const totalScroll = envelopeSection.offsetHeight - window.innerHeight;
+        const progress = totalScroll > 0 ? clamp(-rect.top / totalScroll, 0, 1) : 0;
+
+        const sealPhase = clamp(progress / 0.35, 0, 1);
+        if (crackLines) {
+          crackLines.style.opacity = sealPhase > 0.15 ? String(clamp((sealPhase - 0.15) * 1.8, 0, 1)) : '0';
+        }
+        const sealScale = 1 + sealPhase * 0.22;
+        const sealOpacity = 1 - clamp((sealPhase - 0.5) * 2, 0, 1);
+        if (sealAnchor) {
+          sealAnchor.style.transform = `translate(-50%, -50%) scale(${sealScale})`;
+          sealAnchor.style.opacity = String(sealOpacity);
+          sealAnchor.style.pointerEvents = sealOpacity < 0.2 ? 'none' : 'auto';
+        }
+        if (twineLayer) {
+          twineLayer.style.opacity = String(sealOpacity);
+        }
+
+        const flapPhase = clamp((progress - 0.28) / 0.57, 0, 1);
+        const angle = -flapPhase * 175;
+        if (flapEl) {
+          flapEl.style.transform = `rotateX(${angle}deg)`;
+          flapEl.style.zIndex = flapPhase > 0.52 ? '5' : '30';
+        }
+
+        if (peekingCouple) {
+          peekingCouple.style.transform = `translateY(${-flapPhase * 14}px)`;
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateEnvelopeAnimation);
+      }, { passive: true });
+
+      const waxSealBtnEl = document.getElementById('waxSealButton');
+      if (waxSealBtnEl) {
+        waxSealBtnEl.addEventListener('click', () => {
+          const familyCardEl = document.getElementById('familyCardSection');
+          if (familyCardEl) {
+            familyCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      // Live countdown clock for Bouvat (27th Dec 2026, 1:00 PM)
+      function updateCountdownClock() {
+        const cdDaysEl = document.getElementById('cdDays');
+        const cdHoursEl = document.getElementById('cdHours');
+        const cdMinutesEl = document.getElementById('cdMinutes');
+        const cdSecondsEl = document.getElementById('cdSeconds');
+        if (!cdDaysEl || !cdHoursEl || !cdMinutesEl || !cdSecondsEl) return;
+
+        const target = new Date(config.countdownTarget || '2026-12-27T13:00:00').getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, '0');
+
+        cdDaysEl.textContent = toBnDigits(pad(days));
+        cdHoursEl.textContent = toBnDigits(pad(hours));
+        cdMinutesEl.textContent = toBnDigits(pad(mins));
+        cdSecondsEl.textContent = toBnDigits(pad(secs));
+      }
+      setInterval(updateCountdownClock, 1000);
+
+      // Attendance buttons and form submission
+      const yesBtn = document.getElementById('attendYesBtn');
+      const noBtn = document.getElementById('attendNoBtn');
+      const rsvpFormEl = document.getElementById('rsvpLetterForm');
+      const closeLightboxBtnEl = document.getElementById('closeLightboxBtn');
+      const photoLightboxEl = document.getElementById('photoLightbox');
+
+      function setAttendingState(choice) {
+        attendingChoice = choice;
+        if (choice === 'yes') {
+          if (yesBtn) yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-maroonInk text-paperCard border-maroonInk shadow-sm';
+          if (noBtn) noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-transparent text-sepiaText border-sepiaText/30 hover:border-maroonInk';
+        } else {
+          if (noBtn) noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-maroonInk text-paperCard border-maroonInk shadow-sm';
+          if (yesBtn) yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer bg-transparent text-sepiaText border-sepiaText/30 hover:border-maroonInk';
+        }
+      }
+
+      if (yesBtn) yesBtn.addEventListener('click', () => setAttendingState('yes'));
+      if (noBtn) noBtn.addEventListener('click', () => setAttendingState('no'));
+
+      if (rsvpFormEl) {
+        rsvpFormEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          responses.unshift({
+            attending: attendingChoice,
+            timestamp: new Date().toISOString()
+          });
+          saveResponses();
+          renderAttendanceSummary();
+          showToast(attendingChoice === 'yes' ? 'আপনার উপস্থিতি রেকর্ড হয়েছে! ধন্যবাদ ♥' : 'আপনার সাড়া রেকর্ড হয়েছে! ধন্যবাদ ♥');
+        });
+      }
+
+      // Lightbox close handlers
+      if (closeLightboxBtnEl) {
+        closeLightboxBtnEl.addEventListener('click', () => {
+          if (photoLightboxEl) {
+            photoLightboxEl.classList.add('hidden');
+            photoLightboxEl.classList.remove('flex');
+          }
+        });
+      }
+      if (photoLightboxEl) {
+        photoLightboxEl.addEventListener('click', (e) => {
+          if (e.target.id === 'photoLightbox') {
+            e.currentTarget.classList.add('hidden');
+            e.currentTarget.classList.remove('flex');
+          }
+        });
+      }
+
+      // Reveal elements progressively on scroll
+      function initScrollReveals() {
+        const items = document.querySelectorAll('.story-reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-shown'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-shown');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        items.forEach((el) => obs.observe(el));
+      }
+
+      // Initialize app after DOM is ready
+      window.addEventListener('DOMContentLoaded', () => {
+        updateAllUI();
+        initScrollReveals();
+        updateEnvelopeAnimation();
+      });
+    })();
+  </script>
+</body>
+</html>
